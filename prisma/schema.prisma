@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model user {
+  id        String    @id @default(uuid())
+  email     String
+  name      String
+  password  String?
+  admin     Boolean @default(false)
+  avatar    String @default("")
+  language  String @default("nl")
+  provider  PROVIDERS
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  userGroups      group[]                     @relation("GroupOwner")
+  userAccess      groupAccess[]
+  groupRequests   groupRequest[]
+  userProgression userProgression[]
+  userStats       userStats[]
+}
+
+model userStats {
+  id           String   @id @default(uuid())
+  userId       String
+  streak       Int
+  totalAnswers Int
+  totalCorrect Int
+  averageTime  Float
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model userProgression {
+  id        String   @id @default(uuid())
+  userId    String
+  taskId    String
+  progress  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task task @relation(fields: [taskId], references: [id])
+}
+
+model group {
+  id        String   @id @default(uuid())
+  name      String
+  ownerId   String
+  createdAt DateTime @default(now())
+  groupCode String   @unique
+
+  owner        user             @relation("GroupOwner", fields: [ownerId], references: [id])
+  groupRequest groupRequest[]
+  groupAccess  groupAccess[]
+  taskAccess   taskAccess[]
+}
+
+model groupAccess {
+  id      String @id @default(uuid())
+  groupId String
+  userId  String
+
+  group group @relation(fields: [groupId], references: [id])
+  user  user  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model groupRequest {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  groupId   String
+  createdAt DateTime @default(now())
+
+  group group @relation(fields: [groupId], references: [id])
+  user  user  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model task {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  // groupId     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // group        group          @relation(fields: [groupId], references: [id])
+  taskAccess   taskAccess[]
+  taskCategory taskCategory[]
+  userProgression  userProgression[]
+}
+
+model taskAccess {
+  id        String   @id @default(uuid())
+  taskId    String
+  groupId   String
+  createdAt DateTime @default(now())
+
+  group group @relation(fields: [groupId], references: [id])
+  task  task  @relation(fields: [taskId], references: [id])
+}
+
+model taskCategory {
+  id        String   @id @default(uuid())
+  taskId    String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  task         task           @relation(fields: [taskId], references: [id])
+  taskQuestion taskQuestion[]
+}
+
+model taskQuestion {
+  id         String   @id @default(uuid())
+  categoryId String
+  question   String
+  answer     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  taskCategory taskCategory @relation(fields: [categoryId], references: [id])
+}
+
+enum PROVIDERS {
+  credentials
+  google
+  github
+  x
+  facebook
+  linkedIn
+  apple
+  discord
+  instagram
+}
+
+// Command:               Purpose
+/**
+ * npx prisma format:	      Auto-format your schema.prisma file (fixes spacing, indentation, style)
+ * npx prisma validate:	    Validate that your schema.prisma is correct (syntax & relational rules)
+ * npx prisma generate:	    Generate the Prisma Client (after changing schema or installing Prisma)
+ * npx prisma db pull:	      Pull the current database structure into your Prisma schema (reverse-engineer an existing database)
+ * npx prisma db push:	      Push your Prisma schema to the database — creates tables based on schema (development only, no migrations)
+ * npx prisma migrate dev:	  Create a new migration based on schema changes and apply it to the database
+ * npx prisma migrate reset:	Reset the database: drops all tables, re-applies migrations, and runs seed scripts if any
+ * npx prisma studio:      	Open Prisma Studio (a GUI to view and edit database records easily)
+
+
+  // following is for when typescript wont detect changes properly 
+  // to empty to cache
+  rm -rf node_modules/.prisma
+  rm -rf node_modules/@prisma/client
+
+  // if typescript wont detect changes run this
+  make sure you have @prisma/client in your dependecies in package.json, if not run npm install @prisma/client
+  rm -rf node_modules package-lock.json
+  npm install
+
+  // you could try to run npx prisma db pull to pull the current database structure into your Prisma schema (reverse-engineer an existing database)
+
+ */

@@ -1,0 +1,23 @@
+{
+  "middleware": {
+    "notAdmin": "You are not an admin."
+  },
+  "login": {
+    "empty": "no email or password provided",
+    "emailCharacterLimit": "email cant be longer than 191 characters",
+    "passwordCharacterMinimum": "password must be at least 8 characters long",
+    "passwordCharacterLimit": "password cant be longer than 191 characters",
+    "nameCharacterLimit": "name cant be longer than 191 characters",
+    "invalidEmailFormat": "Invalid email format",
+    "passwordNotMatch": "passwords do not match",
+    "emailExists": "email already exists",
+    "userCreated": "user created",
+    "createUserFailed": "failed to create new user",
+    "userNotFound": "user not found",
+    "wrongPassword": "password does not match",
+    "loggedIn": "user logged in",
+    "providerNotFound": "provider not found",
+    "noReason": "no reason provided"
+  },
+  "test": "Test 123"
+}

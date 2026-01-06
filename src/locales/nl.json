@@ -1,0 +1,78 @@
+{
+  "test": "test123",
+  "login": {
+    "empty": "Geen e-mailadres of wachtwoord opgegeven.",
+    "emailCharacterLimit": "E-mailadres mag niet langer zijn dan 191 tekens.",
+    "passwordCharacterMinimum": "Wachtwoord moet minstens 8 tekens lang zijn.",
+    "passwordCharacterLimit": "Wachtwoord mag niet langer zijn dan 191 tekens.",
+    "nameCharacterLimit": "Naam mag niet langer zijn dan 191 tekens.",
+    "invalidEmailFormat": "Ongeldig e-mailadresformaat.",
+    "passwordNotMatch": "Wachtwoorden komen niet overeen.",
+    "emailExists": "E-mailadres bestaat al.",
+    "userCreated": "Gebruiker aangemaakt.",
+    "createUserFailed": "Aanmaken van gebruiker mislukt.",
+    "userNotFound": "Gebruiker niet gevonden.",
+    "wrongPassword": "Wachtwoord komt niet overeen.",
+    "loggedIn": "Gebruiker ingelogd.",
+    "providerNotFound": "Provider niet gevonden.",
+    "noReason": "Geen reden opgegeven.",
+    "notGildeEmail": "Dit is geen Gilde email."
+  },
+  "addTask": {
+    "wrong_document": "Alleen .doc .docx of .odt bestanden zijn mogelijk.",
+    "fileIsLoading": "Het document wordt geladen...",
+    "fileLoaded": "Het document is geladen.",
+    "fileNotLoaded": "Het document kan niet worden .",
+
+    "addingTask": "Opdracht aan het laden...",
+    
+
+    "emptyQuestion": "Vul een begrip en betekenis in.",
+    "questionRemoved": "De vraag is verwijderd.",
+    "questionAdded": "De vraag is toegevoegd.",
+
+    "categoryAlreadyExists": "Deze categorie naam is al in gebruik.",
+    "categoryEmpty": "Geef de categorie een naam.",
+    "categoryRemoved": "De categorie is verwijderd.",
+    "categoryAdded": "De categorie is toegevoegd.",
+
+    "noName": "Geef een naam aan.",
+    "noDescription": "Geef een beschrijving aan.",
+    "noQuestions": "Voeg minstens één vraag toe.",
+    "noGroup": "Selecteer een groep.",
+
+    "server": {
+      "noTaskData": "Geen opdracht data.",
+      "noGroups": "Geen groepen gevonden.",
+      "noTaskName": "Geen opdracht naam.",
+      "createTaskError": "Er ging iets fout bij het aanmaken van de opdracht: {{taskName}}.",
+      "linkTaskToGroupError": "Er ging iets fout bij het linken van group: {{groupName}} aan de nieuwe opdracht.",
+      "createCategoryError": "Er ging iets fout bij het aanmaken van de categorie: {{categoryName}}.",
+      "createQuestionError": "Er ging iets fout bij het aanmaken van de vraag: {{question}}.",
+      "success": "Opdracht aangemaakt."
+    }
+  },
+  "task": {
+    "noTaskId": "Geen opdracht id.",
+    "noAccess": "Je hebt geen toegang tot deze opdracht.",
+    "startingTask": "Opdracht aan het laden...",
+    "taskStarted": "De opdracht is gestart, als je de pagina verlaat word je voortgang bewaard.",
+
+    "empty" : "Vul een antwoord in"
+  },
+  "middleware": {
+    "alreadyInGroup": "Je bent al in een groep.",
+    "notInGroup": "Je bent niet in een groep.",
+    "notAdmin": "Je bent geen admin.",
+    "onlyUsers": "Alleen leerlingen kunnen deze pagina bekijken."
+  },
+  "joinGroup": {
+    "enterCode": "Er moet iets ingevuld zijn",
+    "noGroupFound": "Geen groep gevonden met die code",
+    "pendingRequest": "Je hebt al een openstaand verzoek om bij een groep te komen",
+    "success": "Verzoek is succesvol verstuurd",
+    "error": "Er is iets fout gegaan controleer de groep code",
+    "removePending": "Succesvol het verzoek tot de groep verwijderd"
+  }
+
+}
